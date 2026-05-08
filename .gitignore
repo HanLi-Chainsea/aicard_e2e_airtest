@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Airtest runtime artifacts
+log/
+*.air.log/
+*.png.log/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Excel temp lock files
+~$*.xlsx
+~$*.xls
+
+# Local env override
+.env
+.env.local

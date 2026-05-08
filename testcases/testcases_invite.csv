@@ -1,0 +1,170 @@
+﻿Test Case ID,功能模組,測試目的,Type,Priority,角色與測試資料,Precondition,Test Steps,Expected Result,Requirement Ref,Result,Note,Note(註記)
+NOTIF-INVITE-001,通知中心-邀請,驗證 B 自動同意 OFF、A 自動傳送 ON 時，B 點同意後雙方名片夾互含且 A 收到精簡版「通過申請」Flex,Positive,P1,"A=邀請申請者（王小明）；B=使用者（被申請收入）；A 公司=測試公司A；B 公司=程曦資訊","(1) B 使用者已登入 AiCard LINE OA，且「自動同意收入申請」設定為關閉
+(2) A 使用者「自動傳送名片」設定為開啟
+(3) A 名片夾中未包含 B 的名片；B 名片夾中未包含 A 的名片
+(4) A 已向 B 送出收入申請，B 的通知中心顯示一筆邀請通知","(1) 打開通知中心，點選「邀請」分頁
+(2) 確認邀請分頁為高亮顯示（深藍底色），分頁右側顯示未讀數字徽章
+(3) 確認列表出現王小明的邀請項目
+(4) 點「同意」按鈕
+(5) 等待畫面更新完成
+(6) 切換至 A（王小明）的 LINE 查看推播通知","(1) 進入通知中心後，邀請分頁呈深藍底色、白色文字，分頁右側顯示未讀數字徽章
+(2) 列表出現一筆邀請項目，標題第一行顯示藍色文字「王小明」，第二行顯示「收入你的名片」及灰色小字「· 程曦資訊」
+(3) 項目下方有兩顆圓角按鈕：藍色「同意」與灰色「忽略」
+(4) 點「同意」後，該筆邀請從列表消失
+(5) 畫面不出現任何 Toast 提示
+(6) A 的名片夾可查到 B 的名片；B 的名片夾可查到 A 的名片
+(7) A 在 LINE 收到推播訊息，文案為「李美玲 已通過你的申請。」，且訊息中不含「分享我的名片給對方」按鈕",PRD 06_通知中心.md 邀請；inventory §3 §7,,,"視覺基準：tab_invite_active.png（邀請分頁高亮深藍底色狀態）、btn_approve.png（藍色圓角同意按鈕）、btn_ignore.png（灰色圓角忽略按鈕）、invite_item_normal.png（邀請列表項目一般狀態）
+實作備註：邀請分頁 active 時 className bg-[#2263EB] text-white；badge 數字對應 applyTotalCount；同意按鈕 className bg-[#0EA5E9] rounded-[24px] px-6 py-2；忽略按鈕 className bg-[#BCBCBC] rounded-[24px]；點同意呼叫 acceptRequest(id)，result ≠ DELETED 時不顯示 toast；呼叫 refetch() 後該項從列表移除"
+NOTIF-INVITE-002,通知中心-邀請,驗證 B 自動同意 OFF、A 自動傳送 OFF 時，B 點同意後雙方名片夾互含且 A 收到含「分享我的名片給對方」按鈕的補償版 Flex,Positive,P1,"A=邀請申請者（王小明）；B=使用者（被申請收入）；A 公司=測試公司A；B 公司=程曦資訊","(1) B 使用者已登入 AiCard LINE OA，且「自動同意收入申請」設定為關閉
+(2) A 使用者「自動傳送名片」設定為關閉
+(3) A 名片夾中未包含 B 的名片；B 名片夾中未包含 A 的名片
+(4) A 已向 B 送出收入申請，B 的通知中心顯示一筆邀請通知","(1) 打開通知中心，點選「邀請」分頁
+(2) 確認列表出現王小明的邀請項目
+(3) 點「同意」按鈕
+(4) 等待畫面更新完成
+(5) 切換至 A（王小明）的 LINE 查看推播通知","(1) 列表出現一筆邀請項目，標題第一行顯示藍色文字「王小明」，第二行顯示「收入你的名片」及灰色小字「· 程曦資訊」
+(2) 項目下方有兩顆圓角按鈕：藍色「同意」與灰色「忽略」
+(3) 點「同意」後，該筆邀請從列表消失
+(4) 畫面不出現任何 Toast 提示
+(5) A 的名片夾可查到 B 的名片；B 的名片夾可查到 A 的名片
+(6) A 在 LINE 收到推播訊息，文案為「李美玲 已通過你的申請。」，且訊息中含有「分享我的名片給對方」操作按鈕",PRD 06_通知中心.md 邀請；inventory §3 §7,,,"視覺基準：btn_approve.png、btn_ignore.png、invite_item_normal.png、flex_msg_approve_with_share_btn.png（含分享按鈕的補償版 Flex）
+實作備註：同意按鈕 className bg-[#0EA5E9] rounded-[24px] px-6 py-2；點同意呼叫 acceptRequest(id)，result ≠ DELETED 不顯示 toast；refetch() 後 item 移除；A 自動傳送 OFF 時 Flex Message 補上「分享我的名片給對方」按鈕（Figma 節點 16996:35514）"
+NOTIF-INVITE-003,通知中心-邀請,驗證 B 自動同意 ON 時不產生邀請通知、A 收到「已收入」Flex 而非「通過申請」Flex（前置排除驗證）,Negative,P1,"A=邀請申請者（王小明）；B=使用者（被申請收入）；A 公司=測試公司A；B 公司=程曦資訊","(1) B 使用者已登入 AiCard LINE OA，且「自動同意收入申請」設定為開啟
+(2) A 名片夾中未包含 B 的名片；B 名片夾中未包含 A 的名片","(1) A 向 B 送出收入申請
+(2) 打開 B 的通知中心，點選「邀請」分頁
+(3) 等待約 5 秒讓系統自動處理
+(4) 觀察邀請分頁列表與徽章數字
+(5) 切換至 A 的 LINE 查看推播通知","(1) 邀請分頁徽章數字顯示 0
+(2) 列表區顯示空狀態：左側有藍色錢包圖示，右側粗體文字「尚無邀請」，下方說明文字含「未開啟「自動同意申請」時」
+(3) 列表中不出現任何含「同意」按鈕的邀請項目
+(4) B 的名片已自動加入 A 的名片夾
+(5) A 在 LINE 收到推播訊息，文案為「李美玲 已收入你的名片。」
+(6) A 不收到文案含「已通過你的申請」的推播訊息",PRD 06_通知中心.md 邀請；inventory §2 EmptyState,,,"視覺基準：tab_invite_empty.png（邀請分頁空狀態，含錢包圖示與「尚無邀請」文字）
+實作備註：applyTotalCount=0；EmptyState 組件外層 className flex items-center gap-4 px-4 pt-8；圖示框 bg-[#2263EB]/10 rounded-[33.6px]；WalletIcon text-[#2263EB] w-[22px] h-[22px]；span.font-bold 文字「尚無邀請」；span.whitespace-pre-line 文字「未開啟「自動同意申請」時\n可在此審核所有想收入你名片的申請」"
+NOTIF-INVITE-004,通知中心-邀請,驗證點擊「忽略」後通知移除、無推播、雙方名片夾不變,Positive,P1,"A=邀請申請者（王小明）；B=使用者（被申請收入）；A 公司=測試公司A；B 公司=程曦資訊","(1) B 使用者已登入 AiCard LINE OA，且「自動同意收入申請」設定為關閉
+(2) A 名片夾中未包含 B 的名片；B 名片夾中未包含 A 的名片
+(3) A 已向 B 送出收入申請，B 的通知中心顯示一筆邀請通知","(1) 打開通知中心，點選「邀請」分頁
+(2) 確認邀請項目存在，標題含藍色文字「王小明」
+(3) 點「忽略」按鈕
+(4) 等待畫面更新
+(5) 確認 A 的 LINE 未收到推播","(1) 點「忽略」後，該筆邀請立即從列表消失
+(2) 邀請分頁徽章數字減少 1（若列表已空則顯示 0）
+(3) 畫面不出現任何 Toast 提示
+(4) A 不收到任何 LINE 推播通知
+(5) B 不收到任何 LINE 推播通知
+(6) A 名片夾中仍不包含 B 的名片
+(7) B 名片夾中仍不包含 A 的名片",PRD 06_通知中心.md 邀請（點擊「忽略」）；inventory §7 §8,,,"視覺基準：btn_ignore.png（灰色圓角忽略按鈕）
+實作備註：點忽略呼叫 ignoreRequest(id)；result ≠ DELETED 且 ≠ ALREADYCOLLECT 時不顯示 toast；呼叫 refetch() 後 item 移除；FriendRequestItem.tsx L125-133 onReject handler"
+NOTIF-INVITE-005,通知中心-邀請,驗證邀請列表項標題兩行結構與文案視覺顯示正確,Positive,P2,"A=邀請申請者（王小明）；B=使用者（被申請收入）；A 公司=測試公司A；B 公司=程曦資訊","(1) B 使用者已登入 AiCard LINE OA，且「自動同意收入申請」設定為關閉
+(2) B 使用中名片公司名稱為「程曦資訊」
+(3) A 帳號顯示名稱為「王小明」
+(4) A 已向 B 送出收入申請，B 的通知中心顯示一筆邀請通知","(1) 打開通知中心，點選「邀請」分頁
+(2) 定位王小明的邀請項目
+(3) 觀察項目標題第一行文字
+(4) 觀察項目標題第二行文字","(1) 邀請項目背景為淡藍底色
+(2) 標題第一行：顯示黑色文字前綴，接著藍色粗體文字「王小明」
+(3) 標題第二行：黑色文字「收入你的名片」，後方灰色小字「· 程曦資訊」
+(4) 項目下方有兩顆圓角按鈕：藍色「同意」與灰色「忽略」",PRD 06_通知中心.md 邀請（通知格式）；inventory §3 FriendRequestItem 標題行,,,"⚠️ PRD 文案為單行「對方姓名 想收入你的名片 · 公司」，production 實際為兩行（第一行含前綴詞與藍色姓名、第二行「收入你的名片 · 公司」），本 case 以 production 為準。建議向 PM 確認。🐛 疑似 production bug：標題第一行前綴為動作詞混入標題列，語意不明，建議開 issue。
+視覺基準：invite_item_normal.png（邀請列表項目，含標題兩行結構）、btn_approve.png、btn_ignore.png
+實作備註：項目容器 className bg-[#EFF6FF] cursor-pointer；標題 wrapper mb-3 font-bold text-[16px]；第一行第一 span text-[14px] text-black，第二 span text-[14px] text-[#2263EB]（藍色姓名）；第二行第一 span text-[14px] text-black「收入你的名片」，第二 span text-[#878D96] font-family:Inter（灰色公司名）"
+NOTIF-INVITE-006,通知中心-邀請,驗證使用者（B）點同意後收到的 Flex Message 文案「_對方姓名_ 已收入你的名片。」格式正確,Positive,P2,"A=邀請申請者（王小明）；B=使用者（被申請收入）；A 公司=測試公司A；B 公司=程曦資訊","(1) B 使用者已登入 AiCard LINE OA，且「自動同意收入申請」設定為關閉
+(2) A 帳號顯示名稱為「王小明」
+(3) A 已向 B 送出收入申請，B 的通知中心顯示一筆邀請通知","(1) 打開通知中心，點選「邀請」分頁
+(2) 點「同意」按鈕
+(3) 等待邀請項目從列表消失
+(4) 切換至 B 的 LINE 官方帳號對話查看推播通知","(1) 點「同意」後，邀請項目從列表消失
+(2) 畫面不出現任何 Toast 提示
+(3) B 在 LINE 收到一則推播訊息
+(4) 推播訊息文案為「王小明 已收入你的名片。」（對方姓名正確，句尾含全形句號「。」）",PRD 06_通知中心.md 邀請（點擊同意：向使用者發送 Flex）；inventory §7,,,"視覺基準：flex_msg_collected.png（B 收到「已收入你的名片」推播）
+實作備註：點同意呼叫 acceptRequest(id)，result ≠ DELETED 不顯示 toast；refetch() 後 item 移除；Flex 文案佔位符為 B 的 displayName"
+NOTIF-INVITE-007A,通知中心-邀請,驗證對方（A）自動傳送 ON 時，B 點同意後 A 收到精簡版「通過申請」Flex 文案正確且不含分享按鈕,Positive,P2,"A=邀請申請者（王小明）；B=使用者（被申請收入，顯示名稱=李美玲）；A 公司=測試公司A；B 公司=程曦資訊","(1) B 使用者已登入 AiCard LINE OA，且「自動同意收入申請」設定為關閉
+(2) A 使用者「自動傳送名片」設定為開啟
+(3) A 已向 B 送出收入申請，B 的通知中心顯示一筆邀請通知","(1) 打開通知中心，點選「邀請」分頁
+(2) 點「同意」按鈕
+(3) 等待邀請項目從列表消失
+(4) 切換至 A（王小明）的 LINE 查看推播通知","(1) 點「同意」後，邀請項目從列表消失
+(2) 畫面不出現任何 Toast 提示
+(3) A 在 LINE 收到一則推播訊息
+(4) 推播訊息文案為「李美玲 已通過你的申請。」（B 的顯示名稱正確，句尾含全形句號「。」）
+(5) 推播訊息中不含「分享我的名片給對方」按鈕",PRD 06_通知中心.md 邀請（點擊同意：向對方發送 Flex，自動傳送 ON）；inventory §7,,,"視覺基準：flex_msg_approved_simple.png（精簡版「已通過你的申請」Flex，不含分享按鈕）
+實作備註：A 自動傳送 ON 時發送精簡版 Flex（Figma 16996:35458）；Flex 文案佔位符為 B 的 displayName"
+NOTIF-INVITE-007B,通知中心-邀請,驗證對方（A）自動傳送 OFF 時，B 點同意後 A 收到含「分享我的名片給對方」按鈕的補償版 Flex 文案正確,Positive,P2,"A=邀請申請者（王小明）；B=使用者（被申請收入，顯示名稱=李美玲）；A 公司=測試公司A；B 公司=程曦資訊","(1) B 使用者已登入 AiCard LINE OA，且「自動同意收入申請」設定為關閉
+(2) A 使用者「自動傳送名片」設定為關閉
+(3) A 已向 B 送出收入申請，B 的通知中心顯示一筆邀請通知","(1) 打開通知中心，點選「邀請」分頁
+(2) 點「同意」按鈕
+(3) 等待邀請項目從列表消失
+(4) 切換至 A（王小明）的 LINE 查看推播通知","(1) 點「同意」後，邀請項目從列表消失
+(2) 畫面不出現任何 Toast 提示
+(3) A 在 LINE 收到一則推播訊息
+(4) 推播訊息文案為「李美玲 已通過你的申請。」（B 的顯示名稱正確，句尾含全形句號「。」）
+(5) 推播訊息中含有「分享我的名片給對方」操作按鈕",PRD 06_通知中心.md 邀請（若對方未開啟自動傳送名片，需加上分享按鈕）；inventory §7,,,"視覺基準：flex_msg_approved_with_share_btn.png（補償版「已通過你的申請」Flex，含「分享我的名片給對方」按鈕）
+實作備註：A 自動傳送 OFF 時發送補償版 Flex（Figma 16996:35514）；Flex 文案佔位符為 B 的 displayName"
+NOTIF-INVITE-008,通知中心-邀請,驗證邀請通知中對方姓名或公司為空字串時的容錯顯示,Negative,P3,"A=邀請申請者（姓名為空字串）；B=使用者（被申請收入）；A 公司=（空字串）；B 公司=程曦資訊","(1) B 使用者已登入 AiCard LINE OA，且「自動同意收入申請」設定為關閉
+(2) A 帳號姓名欄位為空字串（或系統允許的最小值）
+(3) A 已向 B 送出收入申請，B 的通知中心顯示一筆邀請通知","(1) 打開通知中心，點選「邀請」分頁
+(2) 觀察邀請項目標題第一行藍色文字區（姓名位置）的實際內容
+(3) 觀察標題第二行灰色小字（公司名位置）的實際內容
+(4) 嘗試點擊「同意」與「忽略」按鈕確認可正常操作","(1) 標題藍色姓名欄位不顯示「undefined」、「null」或任何未展開的佔位符文字
+(2) 公司名欄位若為空字串：「·」分隔符可不渲染，或顯示為空白，頁面不因此破版
+(3) 頁面不出現空白屏或任何錯誤訊息提示
+(4) 大頭貼區若姓名為空則顯示空白頭像，可接受
+(5) 「同意」與「忽略」按鈕皆可正常點擊，操作後行為與正常流程一致",PRD 06_通知中心.md 邀請（通知格式，PRD 未明定空值處理）；inventory §3,,,"需向 PM 確認空姓名/空公司時的顯示規格；PRD 未明寫此情境
+視覺基準：invite_item_empty_name.png（姓名空字串時邀請項目外觀）
+實作備註：藍色姓名 span 對應 props.userName；公司 span 對應 props.myCompany（notification.receiverCompany）；大頭貼 fallback div className bg-gray-300，內容為 userName.charAt(0)"
+NOTIF-INVITE-009,通知中心-邀請,驗證 B 點擊同意操作期間網路中斷時的錯誤處理（catch 分支不顯示 UI 錯誤）,Negative,P3,"A=邀請申請者（王小明）；B=使用者（被申請收入）；A 公司=測試公司A；B 公司=程曦資訊","(1) B 使用者已登入 AiCard LINE OA，且「自動同意收入申請」設定為關閉
+(2) A 已向 B 送出收入申請，B 的通知中心顯示一筆邀請通知
+(3) 測試環境可模擬網路中斷（例如透過 DevTools 離線模式或測試工具攔截請求）","(1) 打開通知中心，點選「邀請」分頁
+(2) 在點「同意」前模擬網路中斷（讓後端請求失敗）
+(3) 點「同意」按鈕
+(4) 等待最多 10 秒觀察畫面反應
+(5) 恢復網路連線後再次點「同意」","(1) 網路中斷期間點「同意」後，畫面不出現任何錯誤提示或 Toast
+(2) 頁面不出現空白屏，整體版面維持正常
+(3) 該邀請項目保留在列表中（操作失敗，項目未消失）
+(4) A 的名片夾未新增 B 的名片（操作未成功寫入）
+(5) B 的名片夾未新增 A 的名片（操作未成功寫入）
+(6) 恢復網路後再次點「同意」可成功完成：項目從列表消失，雙方名片夾正常更新",PRD 06_通知中心.md 邀請；inventory §8（所有 catch 分支不顯示 UI 錯誤提示）,,,"⚠️ PRD 未明定網路錯誤處理。production code catch 分支只記錄錯誤 log，不顯示任何錯誤提示，使用者完全無感（inventory §12 bug-smell 6）。本 case 以 production 行為為準，但建議向 PM 或工程師確認是否應補錯誤提示。
+實作備註：catch 分支呼叫 logService.error()，無 error toast；data-testid=""notify-result-alert"" 不出現於 DOM"
+NOTIF-INVITE-010,通知中心-邀請,驗證點擊邀請 item 容器跳轉至名片詳情頁（PRD 未描述、production code 實作）,Positive,P2,"A=邀請申請者（王小明，cardId=TEST_CARD_001）；B=使用者（被申請收入）","(1) B 使用者已登入 AiCard LINE OA，且「自動同意收入申請」設定為關閉
+(2) A 已向 B 送出收入申請，B 的通知中心顯示一筆邀請通知","(1) 打開通知中心，點選「邀請」分頁
+(2) 定位邀請項目的淡藍色內容區域（非按鈕處）
+(3) 點擊項目空白區域（避開「同意」「忽略」按鈕）
+(4) 等待頁面跳轉完成","(1) 點擊淡藍色內容區域後，畫面跳轉至 A 的名片詳情頁
+(2) 名片詳情頁正確載入，頁面主要內容可見（如姓名、公司等名片資訊）
+(3) 點擊「同意」或「忽略」按鈕時不觸發頁面跳轉（按鈕點擊僅執行各自動作）",PRD 06_通知中心.md（未描述）；inventory §3 FriendRequestItem 點擊容器,,,"⚠️ PRD 未描述此點擊行為；production code 實作容器點擊跳轉至名片詳情頁。本 case 以 production 為準。建議向 PM 確認此互動是否為預期規格。
+視覺基準：card_detail_page.png（名片詳情頁載入完成狀態）
+實作備註：點擊容器透過 react-router-dom navigate 跳轉 /card/detail/{cardId}；按鈕區有 e.stopPropagation() 阻止冒泡"
+NOTIF-INVITE-011,通知中心-邀請,驗證訊息氣泡點擊後展開圖示旋轉且文字完整顯示，再次點擊後收合,Positive,P2,"A=邀請申請者（王小明，greeting 欄位有較長文字超過一行）；B=使用者（被申請收入）","(1) B 使用者已登入 AiCard LINE OA，且「自動同意收入申請」設定為關閉
+(2) A 的問候語欄位內容超過一行（確保文字截斷效果可觀察）
+(3) A 已向 B 送出收入申請，B 的通知中心顯示一筆邀請通知","(1) 打開通知中心，點選「邀請」分頁
+(2) 找到邀請項目中白色圓角訊息氣泡
+(3) 觀察初始狀態：文字是否被截斷，向下箭頭圖示方向
+(4) 點擊訊息氣泡
+(5) 觀察展開後狀態
+(6) 再次點擊訊息氣泡
+(7) 觀察收合後狀態","(1) 初始狀態：訊息文字僅顯示第一行（超出部分截斷），右側向下箭頭圖示朝下
+(2) 點擊後展開：完整問候語文字全部可見，向下箭頭圖示旋轉為朝上
+(3) 展開與收合過程有平順的過渡動畫
+(4) 再次點擊後收合：文字恢復只顯示第一行截斷，箭頭恢復朝下
+(5) 點擊氣泡過程中頁面不跳轉至名片詳情頁",PRD 06_通知中心.md（未描述）；inventory §3 訊息氣泡；inventory §10 PRD vs Production 衝突 #10,,,"⚠️ PRD 完全未提「訊息氣泡」展開/收合行為；production 實作 greeting 氣泡。本 case 以 production 為準。建議 PM 補充規格。
+視覺基準：msg_bubble_collapsed.png（訊息氣泡收合狀態）、msg_bubble_expanded.png（訊息氣泡展開狀態）、chevron_down.png（箭頭朝下）、chevron_up.png（箭頭旋轉朝上）
+實作備註：氣泡容器 className rounded-2xl bg-white cursor-pointer transition-all duration-300；收合時文字 p 含 line-clamp-1 h-[26px] leading-[26px]；展開後移除 line-clamp-1 改為 leading-relaxed；ChevronDownIcon 展開時加 rotate-180；點擊有 stopPropagation 阻止冒泡"
+NOTIF-INVITE-012,通知中心-邀請,驗證邀請分頁無通知時顯示空狀態畫面（尚無邀請）,Positive,P2,B=使用者（無任何待審邀請）,"(1) B 使用者已登入 AiCard LINE OA
+(2) B 的通知中心邀請分頁確認無任何待審邀請通知","(1) 打開通知中心，點選「邀請」分頁
+(2) 觀察列表區域是否顯示空狀態畫面","(1) 邀請分頁呈深藍底色、白色文字（高亮狀態），徽章數字為 0
+(2) 列表區顯示空狀態畫面：左側有藍色錢包圖示，右側粗體文字「尚無邀請」，下方說明文字含「未開啟「自動同意申請」時」及「可在此審核所有想收入你名片的申請」
+(3) 分頁下方說明橫條（頂部說明條）不顯示
+(4) 列表區不出現任何含「同意」「忽略」按鈕的邀請項目",PRD 06_通知中心.md（未描述）；inventory §6 EmptyState,,,"⚠️ PRD 完全未提空狀態規格；production 實作完整空狀態畫面。本 case 以 production 為準。建議 PM 補充規格。
+視覺基準：tab_invite_empty.png（邀請分頁空狀態）
+實作備註：EmptyState 外層 className flex items-center gap-4 px-4 pt-8；圖示框 bg-[#2263EB]/10 rounded-[33.6px]；WalletIcon text-[#2263EB] w-[22px] h-[22px]；title span.font-bold「尚無邀請」；description span.whitespace-pre-line「未開啟「自動同意申請」時\n可在此審核所有想收入你名片的申請」；NotifyContentHeader（border-b border-[#E5E5E5]）不渲染"
+NOTIF-INVITE-013,通知中心-邀請,驗證點「忽略」且後端回傳名片已刪除時顯示 Toast「你已刪除這張名片」,Positive,P2,"A=邀請申請者（名片已被刪除，系統回傳對應狀態）；B=使用者（被申請收入）","(1) B 使用者已登入 AiCard LINE OA，且「自動同意收入申請」設定為關閉
+(2) A 已向 B 送出收入申請，B 的通知中心顯示一筆邀請通知
+(3) 測試環境可模擬後端回傳「名片已刪除」狀態","(1) 打開通知中心，點選「邀請」分頁
+(2) 透過測試工具模擬後端回傳「名片已刪除」狀態
+(3) 點「忽略」按鈕
+(4) 觀察頁面頂部是否出現 Toast 提示
+(5) 等待 Toast 消失（約 2 秒後淡出）","(1) 點「忽略」後，頁面頂部出現半透明淡藍色底色 Toast
+(2) Toast 左側顯示名片夾圖示，右側文字為「你已刪除這張名片」
+(3) Toast 顯示約 2 秒後自動淡出消失
+(4) Toast 消失後，該邀請項目從列表移除",PRD 06_通知中心.md（未描述 in-page toast）；inventory §7 Toast 觸發表,,,"⚠️ PRD 無 in-page toast 規格；production 實作 result=DELETED 路徑顯示 toast。本 case 以 production 為準。建議向 PM 確認。
+視覺基準：toast_card_deleted.png（「你已刪除這張名片」Toast 顯示狀態）
+實作備註：此 toast 由 result=DELETED 觸發；toast 容器 className fixed top-0 left-0 right-0 z-[99999] bg-[rgba(222,233,254,0.9)] backdrop-blur-[10px]；左側圖示為 card-folder.svg（非 RequestSentIcon）；data-testid=""notify-result-alert"" role=""alert"" aria-live=""polite"" aria-atomic=""true""；顯示時長 duration=2000ms（NotifyPage 明確傳入）；淡出動畫 animate-favorite-toast-fade-out 150ms 後從 DOM 移除；點忽略呼叫 ignoreRequest(id) 回傳 DELETED；refetch() 後 item 移除"

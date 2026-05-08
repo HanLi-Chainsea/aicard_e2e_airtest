@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<title>Notify 視覺參考（icons / buttons / colors）</title>
+<style>
+  body { font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif; padding: 24px; background: #fafafa; color: #1a1a1a; }
+  h2 { margin-top: 32px; padding-bottom: 8px; border-bottom: 2px solid #2263EB; color: #2263EB; }
+  .grid { display: grid; gap: 16px; }
+  .icons { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+  .icon-card { background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: 16px; text-align: center; }
+  .icon-card .swatch { display: flex; align-items: center; justify-content: center; height: 80px; margin-bottom: 8px; }
+  .icon-card .swatch.dark { background: #11A1E9; border-radius: 8px; }
+  .icon-card .name { font-weight: 600; font-size: 13px; }
+  .icon-card .meta { font-size: 11px; color: #747474; margin-top: 4px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; padding: 12px; background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; margin-bottom: 12px; }
+  .row > .label { font-size: 12px; color: #747474; min-width: 200px; }
+  /* button variants — 1:1 with production tailwind */
+  .btn-friend-primary { background: #0EA5E9; border-radius: 24px; padding: 8px 24px; color: #fff; font-size: 14px; font-weight: 500; border: 0; }
+  .btn-friend-secondary { background: #BCBCBC; border-radius: 24px; padding: 8px 24px; color: #fff; font-size: 14px; font-weight: 500; border: 0; }
+  .btn-share-primary { background: #11A1E9; border-radius: 9999px; padding: 0 24px; height: 40px; color: #fff; font-size: 14px; font-weight: 500; border: 0; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-share-secondary { background: #D2D2D2; border-radius: 9999px; padding: 0 24px; height: 40px; width: 76px; color: #fff; font-size: 14px; border: 0; }
+  .tab-active { background: #2263EB; color: #fff; border-radius: 1000px; padding: 8px 16px; height: 40px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; border: 0; }
+  .tab-inactive { background: #F2F2F2; color: #747474; border-radius: 1000px; padding: 8px 16px; height: 40px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; border: 0; }
+  .badge-active { background: #fff; color: #2263EB; width: 20px; height: 20px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; }
+  .badge-inactive { background: #C8CBCF; color: #fff; width: 20px; height: 20px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; }
+  /* color swatches */
+  .colors { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+  .color-card { background: #fff; border: 1px solid #e5e5e5; border-radius: 6px; overflow: hidden; }
+  .color-card .chip { height: 56px; }
+  .color-card .info { padding: 8px; font-size: 12px; }
+  .color-card .info code { font-size: 11px; color: #747474; }
+  .toast-preview { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 12px 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: inline-flex; align-items: center; gap: 8px; }
+  .empty-state-preview { background: #fff; border: 1px dashed #c7c7cc; border-radius: 8px; padding: 40px; text-align: center; color: #9CA3AF; }
+</style>
+</head>
+<body>
+
+<h1>Notify 視覺參考</h1>
+<p style="color:#747474;font-size:13px;">E2E 測試案例 selector / 視覺斷言對照。所有色票與尺寸 1:1 對應 production code（features/notify）。</p>
+
+<h2>1. Icons (8 個 unique)</h2>
+<div class="grid icons">
+  <div class="icon-card">
+    <div class="swatch"><img src="WalletIcon.svg" alt="WalletIcon" width="36" height="36"></div>
+    <div class="name">WalletIcon</div>
+    <div class="meta">EmptyState 空狀態</div>
+  </div>
+  <div class="icon-card">
+    <div class="swatch"><img src="ChevronDownIcon.svg" alt="ChevronDownIcon" width="24" height="24"></div>
+    <div class="name">ChevronDownIcon</div>
+    <div class="meta">FriendRequestItem 訊息展開</div>
+  </div>
+  <div class="icon-card">
+    <div class="swatch"><img src="BellIcon.svg" alt="BellIcon" width="48" height="48"></div>
+    <div class="name">BellIcon</div>
+    <div class="meta">⚠️ dead code (notify 未用)</div>
+  </div>
+  <div class="icon-card">
+    <div class="swatch"><img src="BackArrowIcon.svg" alt="BackArrowIcon" width="24" height="24"></div>
+    <div class="name">BackArrowIcon</div>
+    <div class="meta">⚠️ dead code (notify 未用)</div>
+  </div>
+  <div class="icon-card">
+    <div class="swatch dark"><img src="ShareButtonIcon.svg" alt="ShareButtonIcon" width="24" height="24" style="filter:brightness(0) invert(1);"></div>
+    <div class="name">ShareButtonIcon</div>
+    <div class="meta">ShareItem 分享按鈕（imported 但未渲染？）</div>
+  </div>
+  <div class="icon-card">
+    <div class="swatch"><img src="InsertCard.svg" alt="InsertCardIcon" width="24" height="24"></div>
+    <div class="name">InsertCardIcon</div>
+    <div class="meta">ShareItem 左側名片 icon</div>
+  </div>
+  <div class="icon-card">
+    <div class="swatch"><img src="RequestSentIcon.svg" alt="RequestSentIcon" width="24" height="24"></div>
+    <div class="name">RequestSentIcon</div>
+    <div class="meta">Toast「已送出申請」</div>
+  </div>
+  <div class="icon-card">
+    <div class="swatch"><img src="CardFolderIcon.svg" alt="CardFolderIcon" width="24" height="24"></div>
+    <div class="name">CardFolderIcon</div>
+    <div class="meta">Toast「已收入名片」</div>
+  </div>
+</div>
+
+<h2>2. Buttons (5 種變體)</h2>
+<div class="row">
+  <div class="label">FriendRequestItem · request 主 CTA<br><code>bg-[#0EA5E9]</code></div>
+  <button class="btn-friend-primary">同意</button>
+</div>
+<div class="row">
+  <div class="label">FriendRequestItem · pending 主 CTA<br><code>bg-[#0EA5E9]</code></div>
+  <button class="btn-friend-primary">收入</button>
+</div>
+<div class="row">
+  <div class="label">FriendRequestItem 次 CTA<br><code>bg-[#BCBCBC]</code></div>
+  <button class="btn-friend-secondary">忽略</button>
+</div>
+<div class="row">
+  <div class="label">ShareItem 主 CTA<br><code>bg-[#11A1E9]</code> 🐛 不一致 vs FriendRequestItem</div>
+  <button class="btn-share-primary">分享</button>
+</div>
+<div class="row">
+  <div class="label">ShareItem 次 CTA<br><code>bg-[#D2D2D2]</code> 🐛 不一致 vs FriendRequestItem</div>
+  <button class="btn-share-secondary">忽略</button>
+</div>
+
+<h2>3. Tabs (SegmentedControl 4 種狀態)</h2>
+<div class="row">
+  <div class="label">Tab active<br><code>bg-[#2263EB] text-white</code></div>
+  <button class="tab-active"><span>邀請</span><span class="badge-active">24</span></button>
+</div>
+<div class="row">
+  <div class="label">Tab inactive<br><code>bg-[#F2F2F2] text-[#747474]</code></div>
+  <button class="tab-inactive"><span>推薦</span><span class="badge-inactive">10</span></button>
+</div>
+
+<h2>4. Toast (NotifyResultAlert 四種文案)</h2>
+<div class="row">
+  <div class="label">已收入名片<br><code>data-testid="notify-result-alert"</code></div>
+  <div class="toast-preview"><img src="CardFolderIcon.svg" width="20" height="20"> 已收入名片</div>
+</div>
+<div class="row">
+  <div class="label">已送出申請</div>
+  <div class="toast-preview"><img src="RequestSentIcon.svg" width="20" height="20"> 已送出申請</div>
+</div>
+<div class="row">
+  <div class="label">已收入過該名片</div>
+  <div class="toast-preview">已收入過該名片</div>
+</div>
+<div class="row">
+  <div class="label">你已刪除這張名片</div>
+  <div class="toast-preview">你已刪除這張名片</div>
+</div>
+
+<h2>5. EmptyState (3 種文案)</h2>
+<div class="row">
+  <div class="empty-state-preview" style="width:100%;">
+    <img src="WalletIcon.svg" width="36" height="36">
+    <div style="font-weight:600;color:#1a1a1a;margin-top:8px;">尚無邀請</div>
+    <div style="font-size:13px;white-space:pre-line;margin-top:4px;">未開啟「自動同意申請」時
+可在此審核所有想收入你名片的申請</div>
+  </div>
+</div>
+<div class="row">
+  <div class="empty-state-preview" style="width:100%;">
+    <img src="WalletIcon.svg" width="36" height="36">
+    <div style="font-weight:600;color:#1a1a1a;margin-top:8px;">尚無推薦</div>
+    <div style="font-size:13px;white-space:pre-line;margin-top:4px;">你還未擁有對方名片
+推薦您收入，讓連結更完整</div>
+  </div>
+</div>
+<div class="row">
+  <div class="empty-state-preview" style="width:100%;">
+    <img src="WalletIcon.svg" width="36" height="36">
+    <div style="font-weight:600;color:#1a1a1a;margin-top:8px;">尚無分享</div>
+    <div style="font-size:13px;white-space:pre-line;margin-top:4px;">對方還未擁有你的名片
+立即分享，建立雙向聯繫！</div>
+  </div>
+</div>
+
+<h2>6. Color Tokens（從 production code 提取）</h2>
+<div class="colors">
+  <div class="color-card"><div class="chip" style="background:#2263EB"></div><div class="info">Tab active / 標題姓名強調<br><code>#2263EB</code></div></div>
+  <div class="color-card"><div class="chip" style="background:#0EA5E9"></div><div class="info">FriendRequestItem 主 CTA<br><code>#0EA5E9</code></div></div>
+  <div class="color-card"><div class="chip" style="background:#11A1E9"></div><div class="info">ShareItem 主 CTA 🐛<br><code>#11A1E9</code></div></div>
+  <div class="color-card"><div class="chip" style="background:#BCBCBC"></div><div class="info">FriendRequestItem 次 CTA<br><code>#BCBCBC</code></div></div>
+  <div class="color-card"><div class="chip" style="background:#D2D2D2"></div><div class="info">ShareItem 次 CTA 🐛<br><code>#D2D2D2</code></div></div>
+  <div class="color-card"><div class="chip" style="background:#EFF6FF"></div><div class="info">列表項背景<br><code>#EFF6FF</code></div></div>
+  <div class="color-card"><div class="chip" style="background:#F2F2F2"></div><div class="info">Tab inactive bg<br><code>#F2F2F2</code></div></div>
+  <div class="color-card"><div class="chip" style="background:#C8CBCF"></div><div class="info">Tab inactive badge<br><code>#C8CBCF</code></div></div>
+  <div class="color-card"><div class="chip" style="background:#747474"></div><div class="info">次要文字<br><code>#747474</code></div></div>
+  <div class="color-card"><div class="chip" style="background:#878D96"></div><div class="info">公司名灰字<br><code>#878D96</code></div></div>
+  <div class="color-card"><div class="chip" style="background:#AFB3B9"></div><div class="info">時間灰字 (ShareItem)<br><code>#AFB3B9</code></div></div>
+  <div class="color-card"><div class="chip" style="background:#C7C7CC"></div><div class="info">列表分隔線<br><code>#C7C7CC</code></div></div>
+  <div class="color-card"><div class="chip" style="background:#17191F"></div><div class="info">主標題深色<br><code>#17191F</code></div></div>
+</div>
+
+<p style="margin-top:32px;color:#747474;font-size:12px;">瀏覽器開啟此檔即可預覽全部 icon / button / toast / empty state / color token。</p>
+</body>
+</html>
